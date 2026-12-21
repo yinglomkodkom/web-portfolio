@@ -85,6 +85,10 @@
       max-width: 92vw; max-height: 82vh; border-radius: 10px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.5);
     }
+    .lightbox-images video {
+      max-width: 92vw; max-height: 82vh; border-radius: 10px; background: #000;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
     .lightbox-close {
       position: absolute; top: 20px; right: 24px; width: 40px; height: 40px;
       border-radius: 9999px; border: 1px solid rgba(255,255,255,0.15);
@@ -391,6 +395,16 @@
         </div>
 
         <div class="pt-4 border-t border-white/5 space-y-3">
+          <div class="grid sm:grid-cols-2 gap-2">
+            <button type="button" onclick="openVideo('assets/video/ai-workflow-demo.mp4','assets/video/ai-workflow-demo-poster.jpg')" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-xs sm:text-sm font-semibold text-amber-300 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span>ดูวิดีโอการใช้งาน</span>
+            </button>
+            <a href="https://github.com/yinglomkodkom/bayview-dashboard" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 transition" aria-label="ดูโปรเจกต์บน GitHub (เปิดในแท็บใหม่)">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <span>ดูโปรเจกต์บน GitHub</span>
+            </a>
+          </div>
           <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-300">
             <span class="bg-white/5 px-2 py-0.5 rounded">n8n</span>
             <span class="bg-white/5 px-2 py-0.5 rounded">Docker</span>
@@ -896,6 +910,20 @@
       if(full1){ var i1=document.createElement('img'); i1.src=full1; container.appendChild(i1); }
       if(full2){ var i2=document.createElement('img'); i2.src=full2; container.appendChild(i2); }
       document.getElementById('lightbox').classList.add('active');
+    }
+    function openVideo(src, poster){
+      var container = document.getElementById('lightbox-images');
+      container.innerHTML = '';
+      var v = document.createElement('video');
+      v.src = src;
+      if(poster){ v.poster = poster; }
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.preload = 'metadata';
+      container.appendChild(v);
+      document.getElementById('lightbox').classList.add('active');
+      var pr = v.play(); if(pr && pr.catch){ pr.catch(function(){}); }
     }
     function closeLightbox(e){
       if(e.target.id === 'lightbox' || e.target.closest('.lightbox-close')){
